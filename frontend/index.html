@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumonia Detection System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pneumonia Detection from Chest X-Rays</h1>
+            <p>Upload a chest X-ray image to detect if it shows signs of pneumonia</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content" id="uploadContent">
+                        <i class="upload-icon">📁</i>
+                        <h3>Drag & Drop X-Ray Image Here</h3>
+                        <p>or click to browse</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                    <!-- Preview container that appears after upload -->
+                    <div class="preview-container" id="previewContainer" style="display: none;">
+                        <div class="preview-header">
+                            <h4>Image Preview</h4>
+                            <button class="change-image-btn" onclick="changeImage()">Change Image</button>
+                        </div>
+                        <img id="previewImage" src="" alt="X-Ray Preview">
+                        <div class="preview-actions">
+                            <button id="predictBtn" class="predict-btn">Analyze This X-Ray</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h2>Analysis Result</h2>
+                <div class="result-content">
+                    <div class="image-preview">
+                        <img id="resultImage" src="" alt="X-Ray Analysis">
+                    </div>
+                    <div class="prediction-result">
+                        <div class="result-box" id="resultBox">
+                            <h3 id="resultText">Result will appear here</h3>
+                            <div class="confidence" id="confidenceText">Confidence: --%</div>
+                        </div>
+                    </div>
+                </div>
+                <button id="resetBtn" class="reset-btn">Analyze Another X-Ray</button>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing X-Ray Image...</p>
+            </div>
+
+            <div class="info-section">
+                <h3>About This Tool</h3>
+                <p>This deep learning model analyzes chest X-ray images to detect signs of pneumonia. 
+                   The model has been trained on a dataset of normal and pneumonia X-ray images.</p>
+                <div class="disclaimer">
+                    <strong>Important:</strong> This tool is for educational and research purposes only. 
+                    Always consult with qualified healthcare professionals for medical diagnosis.
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Pneumonia Detection System | Deep Learning Project</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
